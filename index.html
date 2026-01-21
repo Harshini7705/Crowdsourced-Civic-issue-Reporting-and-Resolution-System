@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CivicConnect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LANDING -->
+<div class="screen active" id="landing">
+  <div class="card landing">
+    <h1>CivicConnect</h1>
+    <p>Report • Track • Resolve</p>
+    <button onclick="openTab('login')">Let’s Go →</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="login">
+  <div class="card form">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+
+    <button onclick="citizenLogin()">Citizen Login</button>
+    <button onclick="adminLogin()">Admin Login</button>
+
+    <p>New user?
+      <span onclick="openTab('register')">Register here</span>
+    </p>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="screen" id="register">
+  <div class="card form">
+    <h2>Register</h2>
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button onclick="registerUser()">Register</button>
+    <button onclick="openTab('login')">Back</button>
+  </div>
+</div>
+
+<!-- CITIZEN DASHBOARD -->
+<div class="screen" id="citizen">
+  <div class="card wide">
+    <h2>Citizen Dashboard</h2>
+    <p>📍 Location: City Address</p>
+
+    <div class="stats">
+      <div class="stat">Reported</div>
+      <div class="stat">In Progress</div>
+      <div class="stat">Resolved</div>
+    </div>
+
+    <button onclick="openTab('report')">+ Report Issue</button>
+    <button onclick="openTab('track')">Track Issue</button>
+    <button onclick="openTab('login')">Logout</button>
+  </div>
+</div>
+
+<!-- REPORT ISSUE -->
+<div class="screen" id="report">
+  <div class="card form">
+    <h2>Report Issue</h2>
+
+    <select>
+      <option>Garbage</option>
+      <option>Road</option>
+      <option>Water</option>
+      <option>Electricity</option>
+    </select>
+
+    <textarea placeholder="Describe the issue"></textarea>
+    <input type="file">
+
+    <button onclick="submitIssue()">Submit</button>
+    <button onclick="openTab('citizen')">Back</button>
+  </div>
+</div>
+
+<!-- ISSUE TRACKING -->
+<div class="screen" id="track">
+  <div class="card wide">
+    <h2>Issue Tracking</h2>
+    <p>Status: <span class="green">In Progress</span></p>
+
+    <div class="progress">
+      <div class="bar"></div>
+    </div>
+
+    <p>Reference ID: CC-10234</p>
+    <button onclick="openTab('citizen')">Back</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="screen" id="admin">
+  <div class="card wide admin">
+    <h2>Admin Dashboard</h2>
+
+    <div class="stats">
+      <div class="stat">Total Issues</div>
+      <div class="stat">Pending</div>
+      <div class="stat">Resolved</div>
+      <div class="stat">Users</div>
+    </div>
+
+    <button onclick="openTab('admin_manage')">Manage Issues</button>
+    <button onclick="openTab('login')">Logout</button>
+  </div>
+</div>
+
+<!-- ADMIN ISSUE MANAGEMENT -->
+<div class="screen" id="admin_manage">
+  <div class="card wide">
+    <h2>Admin Issue Management</h2>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>CC-10234</td>
+        <td>Garbage</td>
+        <td>Pending</td>
+        <td><button onclick="assignIssue()">Assign</button></td>
+      </tr>
+      <tr>
+        <td>CC-10240</td>
+        <td>Road</td>
+        <td>In Progress</td>
+        <td><button onclick="updateIssue()">Update</button></td>
+      </tr>
+    </table>
+
+    <button onclick="openTab('admin')">Back</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

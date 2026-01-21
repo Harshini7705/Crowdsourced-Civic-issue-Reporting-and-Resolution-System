@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #1e1e1e;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.card {
+  background: #f2a7a7;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  width: 360px;
+}
+
+.card.wide {
+  width: 650px;
+}
+
+.card.landing {
+  background: #8e5b7c;
+  color: white;
+}
+
+.card.admin {
+  background: #ff9bd5;
+}
+
+button {
+  margin: 8px;
+  padding: 10px 20px;
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+textarea {
+  height: 80px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 15px 0;
+}
+
+.stat {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.progress {
+  background: #ddd;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar {
+  width: 60%;
+  height: 100%;
+  background: green;
+}
+
+.green {
+  color: green;
+}
+
+span {
+  color: blue;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+}
